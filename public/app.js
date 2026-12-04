@@ -159,27 +159,19 @@
     const pill = $('#oStatus');
     pill.className = 'status-pill ' + o.paymentStatus;
     pill.textContent = PAY_LABEL[o.paymentStatus] || o.status;
-    renderPay(o, token);
+    renderPay(o);
     $('#slipCard').classList.toggle('hidden', o.paymentStatus === 'paid' || o.paymentStatus === 'cancelled');
     if (o.hasSlip) $('#slipState').textContent = `ได้รับสลิปแล้ว (${o.slipUploadedAt}) · หากต้องการส่งใหม่ เลือกรูปอีกครั้งได้`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function renderPay(o, token) {
+  function renderPay(o) {
     const body = $('#payBody');
     if (o.paymentStatus === 'paid') { body.innerHTML = '<p>ร้านได้รับยอดชำระแล้ว ขอบคุณค่ะ 🎄</p>'; return; }
-    let html = `<p class="muted center">ยอดที่ต้องชำระ</p><div class="amount">${fmt(o.total)} บาท</div>`;
-    if (cfg.promptpayEnabled) {
-      html += `<p class="center">สแกนจ่ายผ่าน PromptPay (ยอดเงินใส่ไว้ให้แล้ว)</p>
-        <img class="qr" src="/api/qr?id=${o.id}&t=${token}" alt="PromptPay QR">
-        ${cfg.promptpayName ? `<p class="center muted">ชื่อบัญชี: ${esc(cfg.promptpayName)}</p>` : ''}`;
-    }
+    let html = `<p class="muted center">ยอดที่ต้องชำระ</p><div class="amount">${fmt(o.total)} บาท</div>
+      <p class="center">สแกนจ่ายผ่าน Thai QR Payment แล้วกรอกยอดตามออเดอร์</p>
+      <img class="qr qr-payment" src="/img/mana-promptpay-qr.png" alt="Thai QR Payment สำหรับชำระเงินให้ MANA">`;
     if (cfg.bankInfo) html += `<p>หรือโอนเข้าบัญชีธนาคาร</p><div class="bank">${esc(cfg.bankInfo)}</div>`;
-    if (!cfg.promptpayEnabled && !cfg.bankInfo) {
-      html += `<div class="pay-wait">ร้านกำลังเตรียมช่องทางชำระเงิน (PromptPay / บัญชีธนาคาร)<br>
-        จะแจ้งให้ทางโทรศัพท์หรือ LINE เร็วๆ นี้ หรือกลับมาที่ลิงก์ออเดอร์นี้อีกครั้ง<br>
-        <small class="muted">ออเดอร์ของคุณถูกบันทึกเรียบร้อยแล้ว</small></div>`;
-    }
     body.innerHTML = html;
   }
 

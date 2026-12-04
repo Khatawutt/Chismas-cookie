@@ -72,6 +72,7 @@ h3{margin:0 0 10px;color:var(--green)}
 .status-pill.paid{background:#dff0e5;color:var(--green)}
 .status-pill.slip_uploaded{background:#fff2d6;color:#8a5a00}
 .qr{display:block;width:260px;max-width:100%;margin:10px auto;border-radius:12px;border:1px solid var(--line)}
+.qr-payment{width:380px;height:auto}
 .pay-wait{background:#fff8e8;border:1px dashed var(--gold);border-radius:14px;padding:14px;text-align:center}
 .amount{font-family:Prompt;font-size:28px;color:var(--red);text-align:center;margin:4px 0}
 .bank{white-space:pre-line;background:var(--kraft);border-radius:12px;padding:12px 14px}
