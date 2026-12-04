@@ -43,12 +43,13 @@ export default async function handler(req, res) {
     if (action === 'csv') {
       const base = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
       const key = encodeURIComponent(url.searchParams.get('key'));
-      const head = ['เลขที่ออเดอร์', 'วันเวลาสั่ง', 'ชื่อ', 'เบอร์โทร', 'LINE', 'เซ็ต 1 (กล่อง)', 'เซ็ต 2 (กล่อง)', 'ยอดรวม (บาท)', 'วันรับ', 'ช่วงเวลารับ', 'สาขารับ', 'สถานะชำระเงิน', 'สถานะ', 'สลิป', 'หมายเหตุลูกค้า', 'หมายเหตุร้าน'];
+      const head = ['เลขที่ออเดอร์', 'วันเวลาสั่ง', 'ชื่อ', 'เบอร์โทร', 'LINE', 'เซ็ตเดิม 1 (กล่อง)', 'เซ็ตเดิม 2 (กล่อง)', 'ยอดรวม (บาท)', 'วันรับ', 'ช่วงเวลารับ', 'สาขารับ', 'สถานะชำระเงิน', 'สถานะ', 'สลิป', 'หมายเหตุลูกค้า', 'หมายเหตุร้าน', 'เซ็ต 1 (2026)', 'เซ็ต 2 (2026)', 'เซ็ต 3 (2026)'];
       const rows = orders.map(o => {
         const q = id => (o.items.find(i => i.id === id) || {}).qty || 0;
         return [o.id, o.createdAt, o.name, fmtPhone(o.phone), o.line, q('set1'), q('set2'), o.total, o.pickupDate, o.pickupSlot, o.branchName || '',
           PAY_TH[o.paymentStatus] || o.paymentStatus, o.status,
-          o.slipPath ? `${base}/api/admin?action=slip&id=${o.id}&key=${key}` : '', o.note, o.adminNote];
+          o.slipPath ? `${base}/api/admin?action=slip&id=${o.id}&key=${key}` : '', o.note, o.adminNote,
+          q('xmas26-set1'), q('xmas26-set2'), q('xmas26-set3')];
       });
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Cache-Control', 'no-store');

@@ -39,7 +39,12 @@ async function load() {
   const live = orders.filter(o => o.paymentStatus !== 'cancelled');
   const sum = (id) => live.reduce((s, o) => s + ((o.items.find(i => i.id === id) || {}).qty || 0), 0);
   document.getElementById('stats').innerHTML = [
-    ['ออเดอร์', live.length], ['เซ็ต 1', sum('set1') + ' กล่อง'], ['เซ็ต 2', sum('set2') + ' กล่อง'],
+    ['ออเดอร์', live.length],
+    ['เซ็ต 1 (2026)', sum('xmas26-set1') + ' กล่อง'],
+    ['เซ็ต 2 (2026)', sum('xmas26-set2') + ' กล่อง'],
+    ['เซ็ต 3 (2026)', sum('xmas26-set3') + ' กล่อง'],
+    ...(sum('set1') ? [['เซ็ตเดิม 1', sum('set1') + ' กล่อง']] : []),
+    ...(sum('set2') ? [['เซ็ตเดิม 2', sum('set2') + ' กล่อง']] : []),
     ['ยอดรวม', live.reduce((s, o) => s + o.total, 0).toLocaleString() + ' ฿'],
     ...[...new Set(live.map(o => o.branchName).filter(Boolean))].map(b => ['รับที่ ' + b, live.filter(o => o.branchName === b).length + ' ออเดอร์']),
     ['ชำระแล้ว', live.filter(o => o.paymentStatus === 'paid').reduce((s, o) => s + o.total, 0).toLocaleString() + ' ฿']
